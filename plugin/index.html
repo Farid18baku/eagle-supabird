@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' file: data:; media-src file:">
+  <title>SupaBird</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <img src="logo.svg" alt="" width="28" height="28">
+    <h1>SupaBird</h1>
+    <button type="button" id="disconnect" class="link" hidden>Disconnect</button>
+  </header>
+  <p id="account" class="muted" hidden></p>
+
+  <section id="setup" hidden>
+    <h2>Connect your SupaBird account</h2>
+    <p>Send the images and videos you select in Eagle to SupaBird as a draft or a scheduled post.</p>
+    <p class="muted">SupaBird is a paid app with a free trial; there is no free plan. It is an outside online service: the files you send and your caption are uploaded to SupaBird.</p>
+    <label for="key">API key</label>
+    <input type="password" id="key" placeholder="sb_live_..." autocomplete="off" spellcheck="false">
+    <p class="muted">Create it in SupaBird under Profile, API &amp; Apps. It is stored only on this computer.</p>
+    <button type="button" id="connect" class="primary">Test connection and save</button>
+    <p class="links">
+      <a href="#" data-url="https://x.supabird.io">Open SupaBird</a>
+      <a href="#" data-url="https://supabird.io/privacy">Privacy policy</a>
+    </p>
+  </section>
+
+  <section id="compose" hidden>
+    <div class="row">
+      <h2 id="count">Selected files</h2>
+      <button type="button" id="reload" class="link">Reload</button>
+    </div>
+    <ul id="files"></ul>
+
+    <label for="caption">Caption</label>
+    <textarea id="caption" rows="5" placeholder="What should the post say?"></textarea>
+    <p id="length" class="muted right">0</p>
+
+    <label for="set">Social set</label>
+    <select id="set"></select>
+
+    <fieldset>
+      <legend>Networks</legend>
+      <div id="networks"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>When</legend>
+      <label class="choice"><input type="radio" name="mode" value="draft" checked> Save as draft</label>
+      <label class="choice"><input type="radio" name="mode" value="next"> Next free slot</label>
+      <label class="choice"><input type="radio" name="mode" value="time"> Date and time</label>
+      <input type="datetime-local" id="time" hidden aria-label="Date and time">
+    </fieldset>
+
+    <fieldset id="tiktok" hidden>
+      <legend>TikTok</legend>
+      <select id="privacy" aria-label="Who can see the TikTok post">
+        <option value="">Who can see it?</option>
+        <option value="PUBLIC_TO_EVERYONE">Everyone</option>
+        <option value="MUTUAL_FOLLOW_FRIENDS">Friends</option>
+        <option value="FOLLOWER_OF_CREATOR">Followers</option>
+        <option value="SELF_ONLY">Only me</option>
+      </select>
+      <label class="choice"><input type="checkbox" id="consent"> I agree to TikTok's Music Usage Confirmation</label>
+    </fieldset>
+
+    <p id="problem" class="muted"></p>
+    <button type="button" id="send" class="primary">Save draft</button>
+  </section>
+
+  <div id="status" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
